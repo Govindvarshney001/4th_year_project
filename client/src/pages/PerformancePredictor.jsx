@@ -97,20 +97,17 @@ function CategoryBadge({ category, size = "lg" }) {
   );
 }
 
-function ScoreBar({ label, value, suffix = "%", caption, tone = "bg-blue-500" }) {
+function ScoreBar({ label, value, width = "0%", caption, tone = "bg-blue-500" }) {
   return (
     <div>
       <div className="flex justify-between mb-1.5 text-sm">
         <span className="text-gray-600 font-medium">{label}</span>
         <span className="font-semibold text-gray-700">{value}</span>
       </div>
-      {caption && <p className="text-[11px] text-gray-400 mb-1.5">{caption}</p>}
       <div className="bg-gray-200 h-2.5 rounded-full overflow-hidden">
-        <div
-          className={`h-full rounded-full ${tone}`}
-          style={{ width: `${suffix}` }}
-        ></div>
+        <div className={`h-full rounded-full ${tone}`} style={{ width }}></div>
       </div>
+      {caption && <p className="text-[11px] text-gray-400 mt-1.5">{caption}</p>}
     </div>
   );
 }
@@ -242,7 +239,9 @@ function PerformancePredictor() {
         createdAt: stored.createdAt,
       });
       setSelectedId(String(stored.interviewId || ""));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // Instant scroll: smooth scrolling is a no-op in some Chromium builds, which
+      // left the refreshed result card off screen after opening a past prediction.
+      window.scrollTo(0, 0);
     } catch (detailError) {
       console.log(detailError);
       setError(getErrorMessage(detailError, "Could not load this prediction."));
@@ -478,7 +477,7 @@ function PerformancePredictor() {
                         key={item.label}
                         label={item.label}
                         value={`${(item.value * 100).toFixed(1)}%`}
-                        suffix={`${(item.value * 100).toFixed(1)}%`}
+                        width={`${(item.value * 100).toFixed(1)}%`}
                         tone={(CATEGORY_STYLES[item.label] || {}).bar || "bg-gray-400"}
                       />
                     ))}
@@ -500,7 +499,7 @@ function PerformancePredictor() {
                         key={name}
                         label={FEATURE_META[name].label}
                         value={formatValue(name, result.features?.[name])}
-                        suffix={`${featurePercent(name, result.features?.[name])}%`}
+                        width={`${featurePercent(name, result.features?.[name])}%`}
                         caption={FEATURE_META[name].caption}
                         tone="bg-indigo-500"
                       />
