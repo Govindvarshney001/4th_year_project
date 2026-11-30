@@ -1,0 +1,23 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets — never commit real values
+.env
+.env.local
+
+# Local scratch data
+data/tmp/
+*.log
+
+# Keep the empty directory markers
+!.gitkeep

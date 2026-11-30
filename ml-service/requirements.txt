@@ -1,0 +1,15 @@
+# MockAI ML Service — Phase 1 (foundation only)
+# NLP/ML dependencies (scikit-learn, nltk, pandas) are declared here so the
+# environment is ready, but no models are trained or loaded in Phase 1.
+
+fastapi>=0.115,<1.0
+uvicorn>=0.32,<1.0
+pydantic>=2.9,<3.0
+python-dotenv>=1.0,<2.0
+
+# Reserved for Phase 2+ (TF-IDF, cosine similarity, performance prediction)
+numpy>=2.0,<3.0
+pandas>=2.2,<3.0
+scikit-learn>=1.5,<2.0
+joblib>=1.4,<2.0
+nltk>=3.9,<4.0
