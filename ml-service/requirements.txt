@@ -1,6 +1,6 @@
-# MockAI ML Service — Phase 1 (foundation only)
-# NLP/ML dependencies (scikit-learn, nltk, pandas) are declared here so the
-# environment is ready, but no models are trained or loaded in Phase 1.
+# MockAI ML Service
+# Phase 1: FastAPI foundation. Phase 2: resume <-> job description NLP matching.
+# Phase 3: supervised interview performance prediction (training/ + models/).
 
 fastapi>=0.115,<1.0
 uvicorn>=0.32,<1.0

@@ -131,7 +131,10 @@ def load_dataset(path: Path) -> pd.DataFrame:
             "Generate the demo dataset first: python training/generate_demo_dataset.py"
         )
 
-    frame = pd.read_csv(path)
+    try:
+        frame = pd.read_csv(path)
+    except pd.errors.EmptyDataError:
+        raise SystemExit(f"ERROR: the training dataset at {path} is empty.") from None
 
     if frame.empty:
         raise SystemExit(f"ERROR: the training dataset at {path} is empty.")
