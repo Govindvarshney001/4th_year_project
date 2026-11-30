@@ -114,6 +114,12 @@ function Navbar() {
                   Resume Analyzer
                 </button>
                 <button
+                  onClick={() => navigate("/performance-predictor")}
+                  className="w-full text-left text-sm py-2 hover:text-black text-gray-600"
+                >
+                  Performance Prediction
+                </button>
+                <button
                   onClick={() => navigate("/history")}
                   className="w-full text-left text-sm py-2 hover:text-black text-gray-600"
                 >
