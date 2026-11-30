@@ -108,6 +108,12 @@ function Navbar() {
                 </p>
 
                 <button
+                  onClick={() => navigate("/resume-analyzer")}
+                  className="w-full text-left text-sm py-2 hover:text-black text-gray-600"
+                >
+                  Resume Analyzer
+                </button>
+                <button
                   onClick={() => navigate("/history")}
                   className="w-full text-left text-sm py-2 hover:text-black text-gray-600"
                 >
