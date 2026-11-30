@@ -8,6 +8,7 @@ import authRouter from "./routes/auth.routes.js";
 import userRouter from "./routes/user.route.js";
 import interviewRouter from "./routes/interview.routes.js";
 import paymentRouter from "./routes/payment.routes.js";
+import mlRouter from "./routes/ml.routes.js";
 
 
 
@@ -24,6 +25,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/user", userRouter);
 app.use("/api/interview", interviewRouter);
 app.use("/api/payment", paymentRouter);
+app.use("/api/ml", mlRouter);
 
 const start = async () => {
   try {
