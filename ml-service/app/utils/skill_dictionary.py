@@ -51,6 +51,7 @@ SKILL_CATEGORIES: Dict[str, Tuple[Skill, ...]] = {
         Skill("Python", ("python", "python3")),
         Skill("C", ("c",)),
         Skill("C++", ("c++", "cpp")),
+        Skill("C#", ("c#", "csharp", "c sharp")),
         Skill("JavaScript", ("javascript", "java script")),
         Skill("TypeScript", ("typescript", "type script")),
     ),
@@ -69,6 +70,7 @@ SKILL_CATEGORIES: Dict[str, Tuple[Skill, ...]] = {
         Skill("Flask", ("flask",)),
         Skill("FastAPI", ("fastapi", "fast api")),
         Skill("Spring Boot", ("spring boot", "springboot", "spring-boot")),
+        Skill(".NET", (".net", "dotnet", "asp.net", "net core", ".net core")),
     ),
     "Database": (
         Skill("MongoDB", ("mongodb", "mongo db", "mongo")),
