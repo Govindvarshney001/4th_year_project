@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.config import ConfigurationError, Settings, get_settings
-from app.routes import health
+from app.routes import health, resume_match
 from app.utils.errors import register_exception_handlers
 
 logger = logging.getLogger("mockai.ml")
@@ -84,6 +84,7 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(app)
     app.include_router(health.router)
+    app.include_router(resume_match.router)
 
     return app
 
