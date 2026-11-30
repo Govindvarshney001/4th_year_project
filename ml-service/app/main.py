@@ -2,10 +2,17 @@
 
 Run locally with:
 
-    uvicorn app.main:app --reload --port 8000
+    uvicorn app.main:app --reload --port 8001
 
-Phase 1 exposes only the health check. No ML/NLP behaviour is active yet, so
-the existing Node.js application is unaffected.
+Endpoints:
+
+* ``GET  /health``                    liveness
+* ``POST /api/ml/resume-match``       Phase 2 — resume <-> job description NLP matching
+* ``POST /api/ml/predict-performance`` Phase 3 — supervised performance prediction
+* ``GET  /api/ml/performance-model``  Phase 3 — model card (metrics, importance, limits)
+
+The trained performance model is loaded once at startup. If the artefact is
+missing the service still starts and the prediction endpoint answers 503.
 """
 
 from __future__ import annotations
@@ -18,7 +25,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.config import ConfigurationError, Settings, get_settings
-from app.routes import health, resume_match
+from app.routes import health, performance, resume_match
+from app.services.prediction_service import prediction_service
 from app.utils.errors import register_exception_handlers
 
 logger = logging.getLogger("mockai.ml")
@@ -31,12 +39,18 @@ async def lifespan(app: FastAPI):
     for directory in (settings.models_dir, settings.data_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
+    # Load the trained artefact once, before the first request. A missing model
+    # is not fatal: /api/ml/predict-performance then answers 503 with a clear
+    # message instead of inventing a prediction.
+    prediction_service.load()
+
     logger.info(
-        "%s v%s ready (env=%s, models=%s)",
+        "%s v%s ready (env=%s, models=%s, performance_model=%s)",
         settings.service_name,
         settings.version,
         settings.environment,
         settings.models_dir,
+        prediction_service.version if prediction_service.is_model_loaded() else "not loaded",
     )
     yield
     logger.info("%s shutting down", settings.service_name)
@@ -85,6 +99,7 @@ def create_app() -> FastAPI:
     register_exception_handlers(app)
     app.include_router(health.router)
     app.include_router(resume_match.router)
+    app.include_router(performance.router)
 
     return app
 

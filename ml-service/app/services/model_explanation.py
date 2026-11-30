@@ -172,7 +172,8 @@ def build_explanation(
         verb = "supports" if item["direction"] == "supports" else "argues against"
         lines.append(
             f"{item['label']} ({float(item['value']):.1f}) {verb} this prediction: replacing it "
-            f"with a typical value moves the predicted-class probability by {change:.2f}."
+            f"with a typical value changes the predicted-class probability by "
+            f"{change * 100:.1f} percentage points."
         )
 
     weak = weak_signals(features)
