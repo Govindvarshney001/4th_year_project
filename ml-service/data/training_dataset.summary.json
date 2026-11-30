@@ -1,0 +1,17 @@
+{
+  "data_source": "synthetic_demo",
+  "generator_version": "demo-generator-v1",
+  "rubric_version": "rubric-v1",
+  "seed": 42,
+  "n_candidates": 300,
+  "interviews_generated": 718,
+  "interviews_usable": 706,
+  "interviews_skipped": 12,
+  "generated_at": "2026-11-30T06:10:32+00:00",
+  "label_distribution": {
+    "Average": 263,
+    "Good": 223,
+    "Needs Improvement": 172,
+    "Excellent": 48
+  }
+}

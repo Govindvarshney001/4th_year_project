@@ -1,0 +1,65 @@
+{
+  "trained_at": "2026-11-30T06:10:57+00:00",
+  "model_version": "1.0.0",
+  "chosen_model": "logistic_regression",
+  "dataset": {
+    "path": "data\\training_dataset.csv",
+    "data_sources": [
+      "synthetic_demo"
+    ],
+    "is_synthetic": true,
+    "rows_total": 706,
+    "rows_train": 527,
+    "rows_holdout": 179,
+    "candidates_total": 300,
+    "candidates_train": 225,
+    "candidates_holdout": 75,
+    "test_size": 0.25,
+    "label_distribution": {
+      "Needs Improvement": 172,
+      "Average": 263,
+      "Good": 223,
+      "Excellent": 48
+    }
+  },
+  "cross_validation": {
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "folds": 5,
+      "cv_accuracy_mean": 0.9525,
+      "cv_accuracy_std": 0.0087,
+      "cv_f1_macro_mean": 0.9375,
+      "cv_f1_macro_std": 0.0142
+    },
+    "decision_tree": {
+      "name": "Decision Tree",
+      "folds": 5,
+      "cv_accuracy_mean": 0.8482,
+      "cv_accuracy_std": 0.0101,
+      "cv_f1_macro_mean": 0.8583,
+      "cv_f1_macro_std": 0.0231
+    },
+    "random_forest": {
+      "name": "Random Forest",
+      "folds": 5,
+      "cv_accuracy_mean": 0.9298,
+      "cv_accuracy_std": 0.0258,
+      "cv_f1_macro_mean": 0.9273,
+      "cv_f1_macro_std": 0.0275
+    }
+  },
+  "holdout_comparison": {
+    "logistic_regression": {
+      "accuracy": 0.9665,
+      "macro_f1": 0.9604
+    },
+    "decision_tree": {
+      "accuracy": 0.8771,
+      "macro_f1": 0.8778
+    },
+    "random_forest": {
+      "accuracy": 0.933,
+      "macro_f1": 0.9227
+    }
+  }
+}

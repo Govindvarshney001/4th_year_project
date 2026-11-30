@@ -1,0 +1,193 @@
+{
+  "evaluated_at": "2026-11-30T06:11:39+00:00",
+  "model_version": "1.0.0",
+  "model_key": "logistic_regression",
+  "model_name": "Logistic Regression",
+  "dataset": {
+    "path": "data\\training_dataset.csv",
+    "data_sources": [
+      "synthetic_demo"
+    ],
+    "is_synthetic": true,
+    "rows_total": 706,
+    "rows_train": 527,
+    "rows_holdout": 179,
+    "candidates_total": 300,
+    "candidates_train": 225,
+    "candidates_holdout": 75,
+    "test_size": 0.25,
+    "label_distribution": {
+      "Needs Improvement": 172,
+      "Average": 263,
+      "Good": 223,
+      "Excellent": 48
+    }
+  },
+  "holdout_file": "holdout_split.csv",
+  "holdout_candidates": 75,
+  "metrics": {
+    "n_samples": 179,
+    "accuracy": 0.9665,
+    "macro_f1": 0.9604,
+    "macro_precision": 0.9526,
+    "macro_recall": 0.971,
+    "weighted_f1": 0.9667,
+    "per_class": {
+      "Needs Improvement": {
+        "precision": 1.0,
+        "recall": 0.9388,
+        "f1": 0.9684,
+        "support": 49
+      },
+      "Average": {
+        "precision": 0.9552,
+        "recall": 0.9846,
+        "f1": 0.9697,
+        "support": 65
+      },
+      "Good": {
+        "precision": 0.98,
+        "recall": 0.9608,
+        "f1": 0.9703,
+        "support": 51
+      },
+      "Excellent": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "support": 14
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Needs Improvement",
+        "Average",
+        "Good",
+        "Excellent"
+      ],
+      "matrix": [
+        [
+          46,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          64,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          49,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          14
+        ]
+      ]
+    }
+  },
+  "classification_report": "                   precision    recall  f1-score   support\n\nNeeds Improvement      1.000     0.939     0.968        49\n          Average      0.955     0.985     0.970        65\n             Good      0.980     0.961     0.970        51\n        Excellent      0.875     1.000     0.933        14\n\n         accuracy                          0.966       179\n        macro avg      0.953     0.971     0.960       179\n     weighted avg      0.968     0.966     0.967       179\n",
+  "cross_validation": {
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "folds": 5,
+      "cv_accuracy_mean": 0.9525,
+      "cv_accuracy_std": 0.0087,
+      "cv_f1_macro_mean": 0.9375,
+      "cv_f1_macro_std": 0.0142
+    },
+    "decision_tree": {
+      "name": "Decision Tree",
+      "folds": 5,
+      "cv_accuracy_mean": 0.8482,
+      "cv_accuracy_std": 0.0101,
+      "cv_f1_macro_mean": 0.8583,
+      "cv_f1_macro_std": 0.0231
+    },
+    "random_forest": {
+      "name": "Random Forest",
+      "folds": 5,
+      "cv_accuracy_mean": 0.9298,
+      "cv_accuracy_std": 0.0258,
+      "cv_f1_macro_mean": 0.9273,
+      "cv_f1_macro_std": 0.0275
+    }
+  },
+  "comparison": {
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "cv_f1_macro_mean": 0.9375,
+      "holdout_accuracy": 0.9665,
+      "holdout_macro_f1": 0.9604
+    },
+    "decision_tree": {
+      "name": "Decision Tree",
+      "cv_f1_macro_mean": 0.8583,
+      "holdout_accuracy": 0.8771,
+      "holdout_macro_f1": 0.8778
+    },
+    "random_forest": {
+      "name": "Random Forest",
+      "cv_f1_macro_mean": 0.9273,
+      "holdout_accuracy": 0.933,
+      "holdout_macro_f1": 0.9227
+    }
+  },
+  "global_importance": {
+    "average_score": {
+      "mean": 0.1616,
+      "std": 0.0182,
+      "description": "Mean per-question interview score across the answers that were actually evaluated by the feedback model."
+    },
+    "confidence_score": {
+      "mean": 0.0375,
+      "std": 0.0094,
+      "description": "Mean AI-evaluated confidence score of the submitted answers."
+    },
+    "communication_score": {
+      "mean": 0.1064,
+      "std": 0.015,
+      "description": "Mean AI-evaluated communication score of the submitted answers."
+    },
+    "correctness_score": {
+      "mean": 0.21,
+      "std": 0.0212,
+      "description": "Mean AI-evaluated correctness score. The existing evaluator scores accuracy, relevance and completeness here, so this is the closest available proxy for technical/conceptual knowledge \u2014 MockAI does not store a separate technical score."
+    },
+    "completion_rate": {
+      "mean": 0.0925,
+      "std": 0.0195,
+      "description": "Percentage of the interview's questions that were answered and evaluated. Skipped questions and answers submitted after the time limit score zero and count as incomplete."
+    },
+    "questions_attempted": {
+      "mean": 0.1078,
+      "std": 0.0098,
+      "description": "Number of questions the candidate submitted a non-empty answer for, including answers that arrived after the time limit."
+    },
+    "consistency_score": {
+      "mean": 0.0214,
+      "std": 0.0057,
+      "description": "How evenly the candidate scored across questions. 100 means every question received the same score; 0 means the scores spread by 5 points or more. Null when fewer than two answers were evaluated."
+    },
+    "difficulty_weighted_score": {
+      "mean": 0.1859,
+      "std": 0.0246,
+      "description": "Mean score where harder questions weigh more (easy 1.0, medium 1.5, hard 2.0), so handling the hard questions raises this above the plain average."
+    }
+  },
+  "limitations": [
+    "The bundled training data is SYNTHETIC demo data generated by training/generate_demo_dataset.py. Reported metrics measure how faithfully an algorithm reproduces the documented rubric, not real interview performance.",
+    "Labels come from the documented rubric applied to AI-generated interview feedback, so the model approximates that rubric. It is not an independent measure of interview success and does not predict hiring decisions or selection probability.",
+    "MockAI stores only per-question score, confidence, communication and correctness (plus difficulty and whether an answer was submitted). No answer duration, speech, facial expression or emotion signal exists, so none is used.",
+    "Each interview has five questions (easy, easy, medium, medium, hard), which limits how much within-interview variation (consistency) can be measured.",
+    "Feature importance and per-prediction contributions describe statistical associations inside this dataset; they are not causal explanations of a candidate's ability.",
+    "The model is trained on English-language interviews only and should be retrained if the question set, evaluation prompt or rating scale changes."
+  ]
+}

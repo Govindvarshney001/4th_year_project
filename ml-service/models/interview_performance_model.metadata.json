@@ -1,0 +1,457 @@
+{
+  "model_version": "1.0.0",
+  "model_key": "logistic_regression",
+  "model_name": "Logistic Regression",
+  "trained_at": "2026-11-30T06:10:57+00:00",
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13.5",
+  "feature_names": [
+    "average_score",
+    "confidence_score",
+    "communication_score",
+    "correctness_score",
+    "completion_rate",
+    "questions_attempted",
+    "consistency_score",
+    "difficulty_weighted_score"
+  ],
+  "feature_medians": {
+    "average_score": 5.65,
+    "confidence_score": 5.75,
+    "communication_score": 5.71,
+    "correctness_score": 5.38,
+    "completion_rate": 60.0,
+    "questions_attempted": 4.0,
+    "consistency_score": 89.38,
+    "difficulty_weighted_score": 5.57
+  },
+  "target_labels": [
+    "Needs Improvement",
+    "Average",
+    "Good",
+    "Excellent"
+  ],
+  "label_definitions": {
+    "Needs Improvement": "Rubric performance index below 50/100: multiple assessment criteria are below the 'Good' band (correctness, communication or confidence under 6/10), or a large part of the interview was skipped. The candidate needs substantial preparation.",
+    "Average": "Rubric performance index 50-64.99/100: a workable foundation with clear weak areas that are visible in a standard mock interview.",
+    "Good": "Rubric performance index 65-79.99/100: answers are accurate and clearly explained across most questions, with limited weak spots.",
+    "Excellent": "Rubric performance index 80/100 or above: high scores on accuracy, communication and confidence, with most questions answered and consistent quality, including the hard questions."
+  },
+  "rubric_version": "rubric-v1",
+  "rubric_description": "performance_index = 0.55 * core + 0.20 * difficulty + 0.15 * effort + 0.10 * consistency where core = 0.45*correctness + 0.30*communication + 0.25*confidence (scaled to 0-100), difficulty = difficulty_weighted_score * 10, effort = 0.6*completion_rate + 0.4*min(questions_attempted/5, 1)*100, and consistency = consistency_score. Components that are unavailable are dropped and the remaining weights renormalised. Bands: >=80 Excellent, >=65 Good, >=50 Average, otherwise Needs Improvement.",
+  "dataset": {
+    "path": "data\\training_dataset.csv",
+    "data_sources": [
+      "synthetic_demo"
+    ],
+    "is_synthetic": true,
+    "rows_total": 706,
+    "rows_train": 527,
+    "rows_holdout": 179,
+    "candidates_total": 300,
+    "candidates_train": 225,
+    "candidates_holdout": 75,
+    "test_size": 0.25,
+    "label_distribution": {
+      "Needs Improvement": 172,
+      "Average": 263,
+      "Good": 223,
+      "Excellent": 48
+    }
+  },
+  "split_strategy": "Candidate-level stratified holdout (StratifiedShuffleSplit over candidates). Interviews from the same candidate never appear in both sets.",
+  "selection": {
+    "metric": "mean grouped 5-fold cross-validated macro F1 on the training candidates",
+    "folds": 5,
+    "chosen": "logistic_regression",
+    "justification": "Logistic Regression achieved the highest mean cross-validated macro F1 (0.9375 +/- 0.0142) among the compared algorithms. Macro F1 is used because the four performance categories are imbalanced and every category matters equally."
+  },
+  "cross_validation": {
+    "strategy": "StratifiedGroupKFold on candidate_id (shuffled, seeded)",
+    "results": {
+      "logistic_regression": {
+        "name": "Logistic Regression",
+        "folds": 5,
+        "cv_accuracy_mean": 0.9525,
+        "cv_accuracy_std": 0.0087,
+        "cv_f1_macro_mean": 0.9375,
+        "cv_f1_macro_std": 0.0142
+      },
+      "decision_tree": {
+        "name": "Decision Tree",
+        "folds": 5,
+        "cv_accuracy_mean": 0.8482,
+        "cv_accuracy_std": 0.0101,
+        "cv_f1_macro_mean": 0.8583,
+        "cv_f1_macro_std": 0.0231
+      },
+      "random_forest": {
+        "name": "Random Forest",
+        "folds": 5,
+        "cv_accuracy_mean": 0.9298,
+        "cv_accuracy_std": 0.0258,
+        "cv_f1_macro_mean": 0.9273,
+        "cv_f1_macro_std": 0.0275
+      }
+    }
+  },
+  "comparison": {
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "cross_validation": {
+        "name": "Logistic Regression",
+        "folds": 5,
+        "cv_accuracy_mean": 0.9525,
+        "cv_accuracy_std": 0.0087,
+        "cv_f1_macro_mean": 0.9375,
+        "cv_f1_macro_std": 0.0142
+      },
+      "holdout": {
+        "n_samples": 179,
+        "accuracy": 0.9665,
+        "macro_f1": 0.9604,
+        "macro_precision": 0.9526,
+        "macro_recall": 0.971,
+        "weighted_f1": 0.9667,
+        "per_class": {
+          "Needs Improvement": {
+            "precision": 1.0,
+            "recall": 0.9388,
+            "f1": 0.9684,
+            "support": 49
+          },
+          "Average": {
+            "precision": 0.9552,
+            "recall": 0.9846,
+            "f1": 0.9697,
+            "support": 65
+          },
+          "Good": {
+            "precision": 0.98,
+            "recall": 0.9608,
+            "f1": 0.9703,
+            "support": 51
+          },
+          "Excellent": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333,
+            "support": 14
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Needs Improvement",
+            "Average",
+            "Good",
+            "Excellent"
+          ],
+          "matrix": [
+            [
+              46,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              64,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              49,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              14
+            ]
+          ]
+        }
+      }
+    },
+    "decision_tree": {
+      "name": "Decision Tree",
+      "cross_validation": {
+        "name": "Decision Tree",
+        "folds": 5,
+        "cv_accuracy_mean": 0.8482,
+        "cv_accuracy_std": 0.0101,
+        "cv_f1_macro_mean": 0.8583,
+        "cv_f1_macro_std": 0.0231
+      },
+      "holdout": {
+        "n_samples": 179,
+        "accuracy": 0.8771,
+        "macro_f1": 0.8778,
+        "macro_precision": 0.863,
+        "macro_recall": 0.9021,
+        "weighted_f1": 0.8767,
+        "per_class": {
+          "Needs Improvement": {
+            "precision": 0.8679,
+            "recall": 0.9388,
+            "f1": 0.902,
+            "support": 49
+          },
+          "Average": {
+            "precision": 0.873,
+            "recall": 0.8462,
+            "f1": 0.8594,
+            "support": 65
+          },
+          "Good": {
+            "precision": 0.9333,
+            "recall": 0.8235,
+            "f1": 0.875,
+            "support": 51
+          },
+          "Excellent": {
+            "precision": 0.7778,
+            "recall": 1.0,
+            "f1": 0.875,
+            "support": 14
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Needs Improvement",
+            "Average",
+            "Good",
+            "Excellent"
+          ],
+          "matrix": [
+            [
+              46,
+              3,
+              0,
+              0
+            ],
+            [
+              7,
+              55,
+              3,
+              0
+            ],
+            [
+              0,
+              5,
+              42,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              14
+            ]
+          ]
+        }
+      }
+    },
+    "random_forest": {
+      "name": "Random Forest",
+      "cross_validation": {
+        "name": "Random Forest",
+        "folds": 5,
+        "cv_accuracy_mean": 0.9298,
+        "cv_accuracy_std": 0.0258,
+        "cv_f1_macro_mean": 0.9273,
+        "cv_f1_macro_std": 0.0275
+      },
+      "holdout": {
+        "n_samples": 179,
+        "accuracy": 0.933,
+        "macro_f1": 0.9227,
+        "macro_precision": 0.9099,
+        "macro_recall": 0.9437,
+        "weighted_f1": 0.9335,
+        "per_class": {
+          "Needs Improvement": {
+            "precision": 0.9583,
+            "recall": 0.9388,
+            "f1": 0.9485,
+            "support": 49
+          },
+          "Average": {
+            "precision": 0.9254,
+            "recall": 0.9538,
+            "f1": 0.9394,
+            "support": 65
+          },
+          "Good": {
+            "precision": 0.9783,
+            "recall": 0.8824,
+            "f1": 0.9278,
+            "support": 51
+          },
+          "Excellent": {
+            "precision": 0.7778,
+            "recall": 1.0,
+            "f1": 0.875,
+            "support": 14
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "Needs Improvement",
+            "Average",
+            "Good",
+            "Excellent"
+          ],
+          "matrix": [
+            [
+              46,
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              62,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              45,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              14
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "metrics": {
+    "n_samples": 179,
+    "accuracy": 0.9665,
+    "macro_f1": 0.9604,
+    "macro_precision": 0.9526,
+    "macro_recall": 0.971,
+    "weighted_f1": 0.9667,
+    "per_class": {
+      "Needs Improvement": {
+        "precision": 1.0,
+        "recall": 0.9388,
+        "f1": 0.9684,
+        "support": 49
+      },
+      "Average": {
+        "precision": 0.9552,
+        "recall": 0.9846,
+        "f1": 0.9697,
+        "support": 65
+      },
+      "Good": {
+        "precision": 0.98,
+        "recall": 0.9608,
+        "f1": 0.9703,
+        "support": 51
+      },
+      "Excellent": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "support": 14
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Needs Improvement",
+        "Average",
+        "Good",
+        "Excellent"
+      ],
+      "matrix": [
+        [
+          46,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          64,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          49,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          14
+        ]
+      ]
+    }
+  },
+  "global_importance": {
+    "average_score": {
+      "mean": 0.1616,
+      "std": 0.0182,
+      "description": "Mean per-question interview score across the answers that were actually evaluated by the feedback model."
+    },
+    "confidence_score": {
+      "mean": 0.0375,
+      "std": 0.0094,
+      "description": "Mean AI-evaluated confidence score of the submitted answers."
+    },
+    "communication_score": {
+      "mean": 0.1064,
+      "std": 0.015,
+      "description": "Mean AI-evaluated communication score of the submitted answers."
+    },
+    "correctness_score": {
+      "mean": 0.21,
+      "std": 0.0212,
+      "description": "Mean AI-evaluated correctness score. The existing evaluator scores accuracy, relevance and completeness here, so this is the closest available proxy for technical/conceptual knowledge \u2014 MockAI does not store a separate technical score."
+    },
+    "completion_rate": {
+      "mean": 0.0925,
+      "std": 0.0195,
+      "description": "Percentage of the interview's questions that were answered and evaluated. Skipped questions and answers submitted after the time limit score zero and count as incomplete."
+    },
+    "questions_attempted": {
+      "mean": 0.1078,
+      "std": 0.0098,
+      "description": "Number of questions the candidate submitted a non-empty answer for, including answers that arrived after the time limit."
+    },
+    "consistency_score": {
+      "mean": 0.0214,
+      "std": 0.0057,
+      "description": "How evenly the candidate scored across questions. 100 means every question received the same score; 0 means the scores spread by 5 points or more. Null when fewer than two answers were evaluated."
+    },
+    "difficulty_weighted_score": {
+      "mean": 0.1859,
+      "std": 0.0246,
+      "description": "Mean score where harder questions weigh more (easy 1.0, medium 1.5, hard 2.0), so handling the hard questions raises this above the plain average."
+    }
+  },
+  "global_importance_note": "Permutation importance (decrease in macro F1) measured on the training candidates. Describes the model globally; not a causal effect.",
+  "limitations": [
+    "The bundled training data is SYNTHETIC demo data generated by training/generate_demo_dataset.py. Reported metrics measure how faithfully an algorithm reproduces the documented rubric, not real interview performance.",
+    "Labels come from the documented rubric applied to AI-generated interview feedback, so the model approximates that rubric. It is not an independent measure of interview success and does not predict hiring decisions or selection probability.",
+    "MockAI stores only per-question score, confidence, communication and correctness (plus difficulty and whether an answer was submitted). No answer duration, speech, facial expression or emotion signal exists, so none is used.",
+    "Each interview has five questions (easy, easy, medium, medium, hard), which limits how much within-interview variation (consistency) can be measured.",
+    "Feature importance and per-prediction contributions describe statistical associations inside this dataset; they are not causal explanations of a candidate's ability.",
+    "The model is trained on English-language interviews only and should be retrained if the question set, evaluation prompt or rating scale changes."
+  ]
+}

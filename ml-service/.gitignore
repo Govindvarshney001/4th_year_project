@@ -19,5 +19,8 @@ env/
 data/tmp/
 *.log
 
+# Datasets derived from real user interviews contain user data: never commit them.
+data/real_interviews.csv
+
 # Keep the empty directory markers
 !.gitkeep
